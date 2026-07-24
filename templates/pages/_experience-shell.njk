@@ -1,0 +1,53 @@
+<div id="document-shell" data-page="experience" data-title="{{ pageTitle }}">
+  {% include "components/navigation.njk" %}
+  <main id="main-content" class="experience" tabindex="-1">
+    {% include "components/scroll-film.njk" %}
+    {% include "components/guided-tour.njk" %}
+    <div class="chapter-rail" aria-hidden="true">
+      <span class="chapter-rail__fill" data-chapter-progress></span>
+      <ol>
+        {% for chapter in chapters %}
+          <li>
+            <span class="chapter-rail__index">{{ chapter.index }}</span>
+            <span class="chapter-rail__name">{{ chapter.title }}</span>
+          </li>
+        {% endfor %}
+      </ol>
+    </div>
+    <section class="film-intro" aria-labelledby="experience-title">
+      <p class="demo-label">A cinematic interior portfolio demonstration</p>
+      <h1 id="experience-title">Rooms should have something to say.</h1>
+      <p class="film-intro__lede">
+        Wallpaper as world-building—from wet pigment and printed line to a room with a character of its own.
+      </p>
+      <a class="film-intro__cue" href="#material">Enter the pattern <span aria-hidden="true">↓</span></a>
+    </section>
+    <ol class="film-story" data-film-story>
+      {% for chapter in chapters %}
+        {% include "components/chapter.njk" %}
+      {% endfor %}
+    </ol>
+    <section class="transformation-cta" id="inquiry" aria-labelledby="inquiry-title">
+      <div class="transformation-cta__statement">
+        <p>Unquiet Walls · Interior design portfolio demo</p>
+        <h2 id="inquiry-title">Don’t decorate the room. Change its character.</h2>
+        <div class="transformation-cta__links" aria-label="Collection actions">
+          <a class="collection-link" href="/prompt/#collection">
+            Explore the collection <span aria-hidden="true">→</span>
+          </a>
+          <a class="sample-link" href="#inquiry-region">
+            Order samples <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+      <div class="inquiry-region" id="inquiry-region">
+        {% if inquirySent %}
+          {% include "fragments/inquiry-success.njk" %}
+        {% else %}
+          {% include "components/inquiry-form.njk" %}
+        {% endif %}
+      </div>
+    </section>
+  </main>
+  {% include "components/footer.njk" %}
+</div>

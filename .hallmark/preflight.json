@@ -1,0 +1,14 @@
+{
+  "date": "2026-07-24",
+  "font_stack": "Tomorrow + Manrope in incumbent prototype; replaced by Italiana + Afacad for the user-requested brand world",
+  "palette": "Incumbent OKLCH pre-dawn indigo; replaced by film-derived ivory, coral, emerald, magenta and gold",
+  "motion": "GSAP and Lenis available; preserved as the approved motion layer",
+  "spacing": "Existing semantic CSS custom-property scale; replaced with a 4pt semantic scale",
+  "framework": "Incumbent React/Vite prototype; active application replaced by Fastify, Nunjucks, HTMX and Vite",
+  "source_files": [
+    "package.json",
+    "tokens.css",
+    "src/experience/experience.css",
+    "PRODUCT.md"
+  ]
+}

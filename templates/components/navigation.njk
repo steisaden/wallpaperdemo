@@ -1,0 +1,31 @@
+<header class="site-nav" data-nav-morph>
+  <div class="site-nav__inner">
+    <a
+      class="wordmark"
+      href="/"
+      aria-label="Unquiet Walls home"
+      {% if page == "experience" %}aria-current="page"{% endif %}
+    >
+      <span>Unquiet</span>
+      <span>Walls</span>
+    </a>
+    <p class="site-nav__descriptor">Interior design portfolio demo</p>
+    <nav
+      class="site-nav__links"
+      aria-label="Primary"
+      hx-boost="true"
+      hx-target="#document-shell"
+      hx-swap="outerHTML transition:true"
+      hx-push-url="true"
+    >
+      <a class="nav-route" href="/" {% if page == "experience" %}aria-current="page"{% endif %}>Film</a>
+      <a class="nav-route" href="/prompt/" {% if page == "prompt" %}aria-current="page"{% endif %}>Archive</a>
+      {% if page == "experience" %}
+        <a class="mobile-route" href="/prompt/">Archive</a>
+      {% else %}
+        <a class="mobile-route" href="/">Film</a>
+      {% endif %}
+      <a class="nav-inquiry" href="/#inquiry">Start a project</a>
+    </nav>
+  </div>
+</header>

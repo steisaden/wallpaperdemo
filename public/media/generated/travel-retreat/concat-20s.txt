@@ -1,0 +1,8 @@
+file 'segment-01-suitcase.mp4'
+outpoint 9.000000
+file 'transition-01-light.mp4'
+file 'segment-02-zipper.mp4'
+outpoint 5.000000
+file 'transition-02-light.mp4'
+file 'segment-03-horizon.mp4'
+outpoint 5.000000

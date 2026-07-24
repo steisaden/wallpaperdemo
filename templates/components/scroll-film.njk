@@ -1,0 +1,27 @@
+<figure class="scroll-film" data-scroll-film aria-labelledby="film-caption">
+  <video
+    class="scroll-film__video"
+    data-film-video
+    muted
+    playsinline
+    preload="metadata"
+    fetchpriority="high"
+    poster="/media/unquiet-walls-poster.jpg"
+    aria-describedby="film-description"
+  >
+    <source src="/media/unquiet-walls-film.mp4" type="video/mp4">
+    Your browser cannot play the film. The complete chapter narrative follows.
+  </video>
+  <div class="scroll-film__veil" aria-hidden="true"></div>
+  <figcaption id="film-caption" class="sr-only">
+    The Wall Wakes — a ten-second cinematic journey from wallpaper fibre to a completed interior.
+  </figcaption>
+  <p id="film-description" class="sr-only">
+    Coral pigment travels through paper fibres and becomes engraved cranes, tropical foliage,
+    winged spotted cats and gold celestial marks. The illustrated repeat compresses into printed
+    wallpaper, crosses a registered seam, and expands into a dark emerald boutique interior.
+  </p>
+  <div class="film-state" data-film-state role="status" aria-live="polite">
+    Reading the film…
+  </div>
+</figure>

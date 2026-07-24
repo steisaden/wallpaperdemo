@@ -1,0 +1,106 @@
+<div id="document-shell" data-page="prompt" data-title="{{ pageTitle }}">
+  {% include "components/navigation.njk" %}
+  <main id="main-content" class="prompt-archive" tabindex="-1" data-prompt-archive>
+    <header class="archive-mast">
+      <p>Reconstruction archive</p>
+      <h1>The wall, reverse engineered.</h1>
+      <p>
+        Creative treatment, film facts, interface derivation and the server-rendered PWA architecture behind this fictional portfolio demonstration.
+      </p>
+    </header>
+
+    <section class="archive-section" id="source" aria-labelledby="source-title">
+      <h2 id="source-title">Source record</h2>
+      <dl class="source-ledger">
+        <div><dt>Treatment duration</dt><dd>{{ promptMeta.suppliedTreatmentDuration }}</dd></div>
+        <div><dt>Actual master</dt><dd>{{ promptMeta.sourceDuration }}</dd></div>
+        <div><dt>Image</dt><dd>{{ promptMeta.sourceResolution }} · {{ promptMeta.sourceFrameRate }}</dd></div>
+        <div><dt>Encoding</dt><dd>{{ promptMeta.sourceCodec }}</dd></div>
+        <div><dt>Web delivery</dt><dd>{{ promptMeta.deliverySize }} · {{ promptMeta.deliveryProfile }}</dd></div>
+        <div><dt>Original source</dt><dd><code>{{ promptMeta.sourcePath }}</code></dd></div>
+      </dl>
+      <p class="archive-note">
+        The site follows the actual 10.03-second master and maps the treatment’s chapter percentages proportionally. A seek-optimized web derivative preserves the 1080p/60 fps picture while shortening keyframe intervals; the untouched master remains archived. The original 14-second wording is preserved below as source documentation.
+      </p>
+    </section>
+
+    <section class="archive-section" id="reconstruction" aria-labelledby="reconstruction-title">
+      <div class="archive-section__heading">
+        <h2 id="reconstruction-title">Reconstruction prompt</h2>
+        <button class="copy-prompt" type="button" data-copy-prompt>
+          <span data-copy-label>Copy prompt</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+      <textarea
+        class="prompt-source"
+        data-prompt-source
+        rows="28"
+        readonly
+        aria-label="Full reconstruction prompt"
+      >{{ reconstructionPrompt }}</textarea>
+      <p class="copy-status" data-copy-status role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="archive-section" id="derivation" aria-labelledby="derivation-title">
+      <h2 id="derivation-title">Design derivation</h2>
+      <div class="derivation-prose">
+        <p>
+          The opening fibre field forces an ivory reading surface and sparse typography. Coral is not a button color applied after the fact; it is the pigment that carries the film from matter into image.
+        </p>
+        <p>
+          Emerald arrives through foliage and becomes lacquered joinery, so it owns the architectural dark field. Gold remains a registration rule and optical highlight. The chapter rail borrows from print alignment rather than a generic progress component.
+        </p>
+        <p>
+          Italiana echoes the engraved crane line in upright display form. Afacad keeps chapter text compact and readable over motion. Copy fields move according to negative space in the film rather than alternating on a template.
+        </p>
+      </div>
+    </section>
+
+    <section class="archive-section" id="collection" aria-labelledby="collection-title">
+      <h2 id="collection-title">Collection chapters</h2>
+      <ol class="archive-chapters">
+        {% for chapter in chapters %}
+          <li id="chapter-{{ chapter.slug }}">
+            <p>{{ chapter.index }} · {{ chapter.range }}</p>
+            <h3>{{ chapter.line }}</h3>
+            <p>{{ chapter.detail }}</p>
+            <dl>
+              {% for spec in chapter.specifications %}
+                <div><dt>{{ spec.label }}</dt><dd>{{ spec.value }}</dd></div>
+              {% endfor %}
+            </dl>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+
+    <section class="archive-section" id="architecture" aria-labelledby="architecture-title">
+      <h2 id="architecture-title">Architecture</h2>
+      <div class="architecture-flow" role="img" aria-label="Fastify renders documents and fragments. HTMX swaps server fragments. Native TypeScript controls film, motion and service worker. The service worker caches documents, fragments and media.">
+        <div><strong>Fastify + Nunjucks</strong><span>Documents · fragments · forms · headers</span></div>
+        <span aria-hidden="true">→</span>
+        <div><strong>HTMX</strong><span>Navigation · detail · inquiry swaps</span></div>
+        <span aria-hidden="true">→</span>
+        <div><strong>Native controllers</strong><span>ScrollFilm · Lenis · guided tour</span></div>
+        <span aria-hidden="true">→</span>
+        <div><strong>Service worker</strong><span>Network-first HTML · range-aware media</span></div>
+      </div>
+      <p>
+        The DOM remains the state boundary. Controllers expose mount and destroy hooks around HTMX swaps, so ScrollTriggers, frame callbacks, listeners and Lenis instances do not duplicate.
+      </p>
+    </section>
+
+    <section class="archive-section" id="pwa-strategy" aria-labelledby="pwa-title">
+      <h2 id="pwa-title">PWA strategy</h2>
+      <ul class="pwa-ledger">
+        <li><strong>Installable</strong><span>Manifest, standalone display, themed icons, app shortcuts and iOS metadata.</span></li>
+        <li><strong>Document resilient</strong><span>Network-first HTML falls back to cached documents or a complete offline page.</span></li>
+        <li><strong>HTMX aware</strong><span>Requests carrying HX-Request receive a cached fragment or an inline offline fragment—never a nested document shell.</span></li>
+        <li><strong>Media conscious</strong><span>Runtime media caching supports byte-range responses when a full cached film is available.</span></li>
+        <li><strong>Lifecycle safe</strong><span>skipWaiting and clientsClaim activate updates without leaving stale interface controllers behind.</span></li>
+      </ul>
+    </section>
+  </main>
+  {% include "components/footer.njk" %}
+</div>

@@ -1,0 +1,11 @@
+<aside class="chapter-note" aria-label="{{ chapter.title }} notes">
+  <p>{{ chapter.detail }}</p>
+  <dl>
+    {% for spec in chapter.specifications %}
+      <div>
+        <dt>{{ spec.label }}</dt>
+        <dd>{{ spec.value }}</dd>
+      </div>
+    {% endfor %}
+  </dl>
+</aside>

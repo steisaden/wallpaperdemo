@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="{{ pageDescription }}">
+    <meta name="theme-color" content="{{ themeColor }}">
+    <meta name="color-scheme" content="light dark">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Unquiet Walls">
+    <meta name="application-name" content="Unquiet Walls">
+    <link rel="manifest" href="/manifest.webmanifest" type="application/manifest+json">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    <link rel="icon" href="/icons/icon-192.png" sizes="192x192">
+    {% if assetStyle %}<link rel="stylesheet" href="{{ assetStyle }}">{% endif %}
+    <title>{{ pageTitle }}</title>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+  </head>
+  <body data-page="{{ page }}">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div
+      id="network-status"
+      class="network-status"
+      role="status"
+      aria-live="polite"
+      hidden
+    >
+      Offline. Cached pages remain available.
+    </div>
+    <div id="app-status" class="sr-only" role="status" aria-live="polite"></div>
+    {% block content %}{% endblock %}
+    <script type="module" src="{{ assetScript }}"></script>
+  </body>
+</html>

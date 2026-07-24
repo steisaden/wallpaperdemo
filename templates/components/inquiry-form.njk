@@ -1,0 +1,62 @@
+<form
+  class="inquiry-form"
+  action="/inquiry"
+  method="post"
+  hx-post="/inquiry"
+  hx-target="#inquiry-region"
+  hx-swap="innerHTML"
+  novalidate
+  data-inquiry-form
+>
+  <div class="inquiry-form__field">
+    <label for="name">Your name</label>
+    <input
+      id="name"
+      name="name"
+      type="text"
+      autocomplete="name"
+      value="{{ values.name if values else '' }}"
+      {% if errors and errors.name %}aria-invalid="true" aria-describedby="name-error"{% endif %}
+      required
+    >
+    <p class="field-error" id="name-error" {% if not errors or not errors.name %}aria-hidden="true"{% endif %}>
+      {{ errors.name if errors and errors.name else '' }}
+    </p>
+  </div>
+  <div class="inquiry-form__field">
+    <label for="email">Email</label>
+    <input
+      id="email"
+      name="email"
+      type="email"
+      autocomplete="email"
+      value="{{ values.email if values else '' }}"
+      {% if errors and errors.email %}aria-invalid="true" aria-describedby="email-error"{% endif %}
+      required
+    >
+    <p class="field-error" id="email-error" {% if not errors or not errors.email %}aria-hidden="true"{% endif %}>
+      {{ errors.email if errors and errors.email else '' }}
+    </p>
+  </div>
+  <div class="inquiry-form__field inquiry-form__field--wide">
+    <label for="project">What should the room become—or which sample interests you?</label>
+    <textarea
+      id="project"
+      name="project"
+      rows="3"
+      {% if errors and errors.project %}aria-invalid="true" aria-describedby="project-error"{% endif %}
+      required
+    >{{ values.project if values else '' }}</textarea>
+    <p class="field-error" id="project-error" {% if not errors or not errors.project %}aria-hidden="true"{% endif %}>
+      {{ errors.project if errors and errors.project else '' }}
+    </p>
+  </div>
+  <button class="inquiry-submit" type="submit" data-inquiry-submit>
+    <span data-default-label>Stage demo inquiry</span>
+    <span data-loading-label hidden>Sending…</span>
+    <span aria-hidden="true">↗</span>
+  </button>
+  <p class="inquiry-form__note">
+    Portfolio demo: no sample order or project note is stored or sent.
+  </p>
+</form>

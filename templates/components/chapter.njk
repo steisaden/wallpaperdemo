@@ -1,0 +1,27 @@
+<li
+  class="chapter chapter--{{ chapter.slug }}"
+  id="{{ chapter.slug }}"
+  data-film-chapter
+  data-chapter="{{ chapter.slug }}"
+>
+  <section class="chapter__content" aria-labelledby="{{ chapter.slug }}-title">
+    <p class="chapter__index">{{ chapter.index }} / {{ chapter.range }}</p>
+    <h2 id="{{ chapter.slug }}-title">{{ chapter.line }}</h2>
+    <p class="chapter__name">{{ chapter.title }}</p>
+    <p class="chapter__body">{{ chapter.body }}</p>
+    <a
+      class="chapter__detail-link"
+      href="/prompt/#chapter-{{ chapter.slug }}"
+      hx-get="/fragments/chapter/{{ chapter.slug }}"
+      hx-target="#chapter-note-{{ chapter.slug }}"
+      hx-swap="innerHTML"
+    >
+      Read {{ chapter.title | lower }} notes
+    </a>
+    <div
+      class="chapter__detail"
+      id="chapter-note-{{ chapter.slug }}"
+      aria-live="polite"
+    ></div>
+  </section>
+</li>

@@ -1,0 +1,60 @@
+{
+  "name": "Unquiet Walls — Interior Design Portfolio Demo",
+  "short_name": "Unquiet Walls",
+  "description": "A cinematic interior design portfolio demonstration where wallpaper becomes an illustrated world and a finished room.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f1eadc",
+  "theme_color": "#123a31",
+  "orientation": "any",
+  "categories": ["design", "lifestyle", "entertainment"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Enter the film",
+      "short_name": "Film",
+      "description": "Travel from paper fibre to the finished interior.",
+      "url": "/",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Reconstruction archive",
+      "short_name": "Archive",
+      "description": "Open the creative prompt and technical archive.",
+      "url": "/prompt/",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

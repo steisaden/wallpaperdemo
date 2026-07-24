@@ -1,0 +1,21 @@
+{% extends "layouts/base.njk" %}
+{% block content %}
+  <div id="document-shell" data-page="offline" data-title="{{ pageTitle }}">
+    <main id="main-content" class="offline-page" tabindex="-1">
+      <div class="offline-mark" aria-hidden="true"><span></span></div>
+      <p class="offline-page__label">{% if notFound %}Page not found{% else %}Connection paused{% endif %}</p>
+      <h1>{% if notFound %}This panel is outside the repeat.{% else %}The room is still here.{% endif %}</h1>
+      <p>
+        {% if notFound %}
+          The requested address does not belong to this portfolio.
+        {% else %}
+          Cached chapters and the reconstruction archive remain available. The film may require a connection unless it has already been stored on this device.
+        {% endif %}
+      </p>
+      <nav aria-label="Offline routes">
+        <a href="/">Return to the film</a>
+        <a href="/prompt/">Open the archive</a>
+      </nav>
+    </main>
+  </div>
+{% endblock %}
