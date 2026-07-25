@@ -1,0 +1,107 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test
+      - run: npm run build
+      - name: Export server-rendered routes
+        run: |
+          NODE_ENV=production PORT=4173 npm start > /tmp/unquiet-walls.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4173/health > /dev/null; then
+              break
+            fi
+            if [ "$attempt" -eq 30 ]; then
+              cat /tmp/unquiet-walls.log
+              exit 1
+            fi
+            sleep 1
+          done
+
+          mkdir -p \
+            dist/client/prompt \
+            dist/client/offline \
+            dist/client/fragments/offline \
+            dist/client/fragments/chapter/material \
+            dist/client/fragments/chapter/illustration \
+            dist/client/fragments/chapter/world-within \
+            dist/client/fragments/chapter/installation \
+            dist/client/fragments/chapter/transformation
+
+          curl --fail --silent --show-error http://127.0.0.1:4173/ > dist/client/index.html
+          curl --fail --silent --show-error http://127.0.0.1:4173/prompt/ > dist/client/prompt/index.html
+          curl --fail --silent --show-error http://127.0.0.1:4173/offline > dist/client/offline/index.html
+          curl --fail --silent --show-error http://127.0.0.1:4173/fragments/offline > dist/client/fragments/offline/index.html
+
+          for chapter in material illustration world-within installation transformation; do
+            curl --fail --silent --show-error \
+              -H 'HX-Request: true' \
+              "http://127.0.0.1:4173/fragments/chapter/$chapter" \
+              > "dist/client/fragments/chapter/$chapter/index.html"
+          done
+
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          root = Path("dist/client")
+          text_suffixes = {".css", ".html", ".js", ".json", ".map", ".webmanifest"}
+          prefix = "/wallpaperdemo"
+
+          for path in root.rglob("*"):
+              if not path.is_file() or path.suffix not in text_suffixes:
+                  continue
+              text = path.read_text(encoding="utf-8")
+              text = text.replace('"/', f'"{prefix}/').replace("'/", f"'{prefix}/")
+              text = text.replace("url(/", f"url({prefix}/")
+              if path.suffix == ".html":
+                  text = re.sub(r'\s+hx-boost="true"', "", text)
+                  text = re.sub(
+                      rf'(hx-get="{prefix}/fragments/chapter/[^"]+)(")',
+                      r'\1/\2',
+                      text,
+                  )
+              path.write_text(text, encoding="utf-8")
+          PY
+
+          touch dist/client/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/client
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
