@@ -19,16 +19,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run test
-      - run: npm run build
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run test
+      - run: pnpm run build
       - name: Export server-rendered routes
         run: |
-          NODE_ENV=production PORT=4173 npm start > /tmp/unquiet-walls.log 2>&1 &
+          NODE_ENV=production PORT=4173 pnpm start > /tmp/unquiet-walls.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid"' EXIT
 
